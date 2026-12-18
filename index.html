@@ -938,11 +938,6 @@ body &gt; main { flex: 1 0 auto; }
     if (!ready && page?.body && page.URL !== 'about:blank') showPageBehindGlass(page, true);
   });
   loadSavedBackdrop().catch(() => {});
-  window.addEventListener('offline', showOffline);
-  if (navigator.onLine === false) {
-    showOffline();
-    return;
-  }
 
   if (source) {
     document.addEventListener('DOMContentLoaded', connectFrame, {once: true});
