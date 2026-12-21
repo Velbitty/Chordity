@@ -1,6 +1,6 @@
 /* Install bundle. Cache only named application assets, never user requests. */
 'use strict';
-const VERSION = "b29f9f2005b90697";
+const VERSION = "5810342fee8aebe2";
 const APP = "Chordity";
 const FILES = ["apple-touch-icon.png","chordity.html","index.html","information.html","manifest.webmanifest","pwa-icon-192.png","pwa-icon-512.png","pwa-icon-maskable.png","pwa.js"];
 const MODELS = {};
@@ -13,7 +13,7 @@ const shellURLs = [...files.keys()];
 const entry = files.has(asset('index.html')) ? 'index.html' : 'studio.html';
 const models = new Map(Object.entries(MODELS).map(([file,meta])=>[asset(file),meta]));
 // Embedded at build time. Only cache the declared static URLs for this scope.
-const ESTIMATES = {"apple-touch-icon.png":2782,"chordity.html":1167722,"index.html":87854,"information.html":361462,"manifest.webmanifest":735,"pwa-icon-192.png":3007,"pwa-icon-512.png":8882,"pwa-icon-maskable.png":8471,"pwa.js":12864};
+const ESTIMATES = {"apple-touch-icon.png":2782,"chordity.html":1178658,"index.html":87854,"information.html":361462,"manifest.webmanifest":735,"pwa-icon-192.png":3007,"pwa-icon-512.png":8882,"pwa-icon-maskable.png":8471,"pwa.js":14142};
 const MiB = 1024 * 1024;
 const isFull = e => e?.name === 'QuotaExceededError' || e?.code === 'space';
 function spaceError(required, free) {
@@ -150,7 +150,7 @@ async function prepare(port) {
   } catch(e) { report('incomplete',failure(e)) }
 }
 self.addEventListener('message',event=>{
-  if(event.data?.type==='SKIP_WAITING')event.waitUntil(self.skipWaiting());
+  if(event.data?.type==='YEONY_SAVE_AND_APPLY')event.waitUntil(saveAndActivate(event));
   if(event.data?.type==='PREPARE' && event.ports[0])event.waitUntil(prepare(event.ports[0]));
 });
 self.addEventListener('fetch',event=>{
@@ -175,3 +175,54 @@ self.addEventListener('fetch',event=>{
     return result;
   })());
 });
+
+// A waiting worker is the only participant that can see every same-origin editor.
+let applyingUpdate=false;
+async function saveAndActivate(event){
+  const answer=event.ports?.[0];
+  const tell=(ok,message)=>{try{answer?.postMessage({ok,message})}catch{}};
+  if(!answer || !event.source?.url)return;
+  const source=new URL(event.source.url);
+  if(source.origin!==self.location.origin||(!source.href.startsWith(SCOPE)&&!['/','/index.html'].includes(source.pathname)))return;
+  if(applyingUpdate)return tell(false,'다른 창에서 이미 업데이트를 준비하고 있습니다.');
+  applyingUpdate=true;
+  const job=crypto.randomUUID(), until=Date.now()+60000;
+  const editors=async()=>{
+    const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+    return clients.filter(client=>{
+      const u=new URL(client.url);
+      u.search='';u.hash='';
+      if(!u.href.startsWith(SCOPE))return false;
+      const path=u.href.slice(SCOPE.length);
+      const target=FILES.find(name=>['app.html','dist/index.html','illustracy.html','chordity.html','posity.html','analog-soul-dsp.html','upscaler.html'].includes(name))||'index.html';
+      return path===target||path+'.html'===target||(target==='index.html'&&path==='')||(target==='dist/index.html'&&path==='dist/');
+    });
+  };
+  const busy='작업창에서 저장 완료를 확인하지 못했습니다. 작업을 직접 저장하고 창을 다시 열어 주세요.';
+  const ask=(client,phase)=>new Promise((resolve,reject)=>{
+    const channel=new MessageChannel();
+    const done=err=>{clearTimeout(timer);channel.port1.close();err?reject(err):resolve()};
+    const timer=setTimeout(()=>done(Error(busy)),Math.max(1,until-Date.now()));
+    channel.port1.onmessage=e=>done(e.data?.ok?null:Error(e.data?.message||busy));
+    channel.port1.onmessageerror=()=>done(Error(busy));
+    try{client.postMessage({type:'YEONY_SAVE_WORK',phase,job,until},[channel.port2])}catch{done(Error(busy))}
+  });
+  let clients=[];
+  try{
+    clients=await editors();
+    const check=async()=>{
+      const now=await editors();
+      if(Date.now()>=until||now.length!==clients.length||clients.some(c=>!now.some(n=>n.id===c.id)))
+        throw Error('작업창이 변경되었습니다. 다시 시도해 주세요.');
+    };
+    await Promise.all(clients.map(c=>ask(c,'save')));
+    await check();
+    await Promise.all(clients.map(c=>ask(c,'arm')));
+    await check();
+    await self.skipWaiting();
+    tell(true,'저장을 확인했습니다. 업데이트를 적용합니다.');
+  }catch(error){
+    for(const c of clients)try{c.postMessage({type:'YEONY_SAVE_WORK',phase:'cancel',job})}catch{}
+    tell(false,error.message||busy);
+  }finally{applyingUpdate=false}
+}
