@@ -1,6 +1,6 @@
 /* Install bundle. Cache only named application assets, never user requests. */
 'use strict';
-const VERSION = "287e1e1b9f42110e";
+const VERSION = "899092616fc26b84";
 const APP = "Chordity";
 const FILES = ["apple-touch-icon.png","chordity.html","index.html","information.html","manifest.webmanifest","pwa-icon-192.png","pwa-icon-512.png","pwa-icon-maskable.png","pwa.js"];
 const MODELS = {};
@@ -13,7 +13,7 @@ const shellURLs = [...files.keys()];
 const entry = files.has(asset('index.html')) ? 'index.html' : 'studio.html';
 const models = new Map(Object.entries(MODELS).map(([file,meta])=>[asset(file),meta]));
 // Embedded at build time. Only cache the declared static URLs for this scope.
-const ESTIMATES = {"apple-touch-icon.png":2782,"chordity.html":1733309,"index.html":87854,"information.html":402828,"manifest.webmanifest":735,"pwa-icon-192.png":3007,"pwa-icon-512.png":8882,"pwa-icon-maskable.png":8471,"pwa.js":14142};
+const ESTIMATES = {"apple-touch-icon.png":2782,"chordity.html":3350097,"index.html":87854,"information.html":505579,"manifest.webmanifest":735,"pwa-icon-192.png":3007,"pwa-icon-512.png":8882,"pwa-icon-maskable.png":8471,"pwa.js":14142};
 const MiB = 1024 * 1024;
 const isFull = e => e?.name === 'QuotaExceededError' || e?.code === 'space';
 function spaceError(required, free) {
