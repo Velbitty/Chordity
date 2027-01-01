@@ -8,7 +8,7 @@ Colaboradores -
 
 > Si usted ha colaborado o contribuido, o desea hacerlo, por favor póngase en contacto conmigo de forma personal. El código fuente de Chordity está disponible para su consulta. El uso gratuito se limita a quienes utilizan el programa sin modificarlo, de forma individual y con fines personales y no comerciales. Sin embargo, los derechos de autor y la propiedad pertenecen al autor original, a los colaboradores y a los contribuidores, por lo que no puede modificarlo ni extraer una parte para incluirla en su propio programa sin permiso del autor original (incluso si es solo para uso propio), ni presentar este programa como suyo, ni distribuirlo o venderlo en otro lugar. Tampoco se permite subir modificaciones a un fork de GitHub. Para utilizarlo en las actividades de un grupo, incluidas escuelas, academias, clubes, iglesias, otras entidades religiosas, empresas o grupos informales, se debe obtener previamente una licencia de pago del autor original. Esto se aplica incluso si la actividad no tiene fines de lucro o si solo una persona maneja el programa. Las condiciones detalladas están en [LICENSE](LICENSE).
 
-# Chordity <sup>v1.28.2</sup>
+# Chordity <sup>v1.28.1</sup>
 
 **Chordity es una página web que, al cargar un archivo de una canción, anota los acordes de cada compás y toca un metrónomo perfectamente ajustado al pulso de la canción.**
 
@@ -57,7 +57,6 @@ Los resultados pueden ser incorrectos. Los principios del análisis, los fundame
 - **[Historial de cambios](#historial-de-cambios)**
   - [Reglas de versionado](#reglas-de-versión)
   - [Chordity 1.x](#chordity-1x)
-    - [1.28.2](#1282-2027-01-02)
     - [1.28.1](#1281-2026-12-28)
   - [Versiones anteriores](docs/DETAILS.es.md#historial-de-las-versiones-anteriores)
 
@@ -607,10 +606,6 @@ La versión se escribe con tres números, `메이저.마이너.빌드` (mayor.me
 | Compilación | Cuando las funciones no cambian y se corrigen errores, se ajustan sonidos o valores, o cambian textos y documentación | 1.4.1 retoque de los textos explicativos |
 
 ### Chordity 1.x
-
-#### 1.28.2 (2027-01-02)
-
-- Al instalar la aplicación por primera vez, **Volver a la aplicación** se activa cuando se han guardado todos los archivos necesarios. Si ya tienes una versión instalada, puedes volver a ella durante la actualización.
 
 #### 1.28.1 (2026-12-28)
 

@@ -8,7 +8,7 @@ Contributors -
 
 > If you have collaborated on or contributed to this project, or would like to, please contact me personally. Chordity’s source code is available to view. Only individuals using the unmodified software on their own for personal, non-commercial purposes may use it free of charge. However, copyright and ownership belong to the original author, collaborators and contributors: without the original author's permission you may not modify it or take any part of it and put it into your own program (even for your own use only), and you may not claim this program as your own or distribute or sell it elsewhere. Uploading modified versions to a GitHub fork is also not permitted. Any use by or on behalf of a group, including a school, private academy, club, church, other religious organization, company or informal group, requires a paid license from the original author in advance. This applies even to non-profit activities and even if only one person runs the software. The full terms are in [LICENSE](LICENSE).
 
-# Chordity <sup>v1.28.2</sup>
+# Chordity <sup>v1.28.1</sup>
 
 **Chordity is a web page that writes down the chords bar by bar when you give it a song file, and plays a metronome locked exactly to the beat of the song.**
 
@@ -57,7 +57,6 @@ The results can be wrong. The analysis principles, the reasoning behind its deci
 - **[Changelog](#changelog)**
   - [Versioning rules](#versioning)
   - [Chordity 1.x](#chordity-1x)
-    - [1.28.2](#1282-2027-01-02)
     - [1.28.1](#1281-2026-12-28)
   - [Earlier versions](docs/DETAILS.en.md#changelog-of-earlier-versions)
 
@@ -607,10 +606,6 @@ Versions are written as three numbers, `major.minor.build`. The current version 
 | Build | When features stay the same and there are bug fixes, sound or value adjustments, or changes to wording and documentation | 1.4.1 refined guidance text |
 
 ### Chordity 1.x
-
-#### 1.28.2 (2027-01-02)
-
-- On first install, **Back to app** becomes available once all required files are saved. If you already have a working copy, you can return to it during an update.
 
 #### 1.28.1 (2026-12-28)
 

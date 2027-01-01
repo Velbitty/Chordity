@@ -1,6 +1,6 @@
 /* Install bundle. Cache only named application assets, never user requests. */
 'use strict';
-const VERSION = "23a5d48bdb2409e3";
+const VERSION = "98540bb371b1bb67";
 const APP = "Chordity";
 const FILES = ["apple-touch-icon.png","chordity.html","index.html","information.html","manifest.webmanifest","pwa-icon-192.png","pwa-icon-512.png","pwa-icon-maskable.png","pwa.js"];
 const MODELS = {};
