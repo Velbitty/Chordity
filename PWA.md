@@ -44,3 +44,9 @@ Creative Suite는 앱의 독립 주소로 직접 연결합니다. 앱을 Suite�
 ## Offline use
 
 Open once online and wait for offline readiness. Install from the browser menu or use Share → Add to Home Screen in Safari. Reopen online if site data was cleared. Save work before applying updates.
+
+## Chordity 설치 및 업데이트 화면
+
+편집기 우상단의 **업데이트**는 작업 중인 탭을 유지하고 같은 사이트의 `./update.html`을 새 탭에서 엽니다. 좁은 화면에서는 회전 화살표만 보입니다. 새 버전이 대기 중이면 `pwa.js`가 이 버튼에 점을 표시합니다.
+
+개발판에서는 `src/page.html`의 헤더를 고친 뒤 빌드하고, 공개판의 시작 화면과 오프라인 배경에도 같은 배치를 유지하세요. 돌아가기 경로는 공개판 `./`, 개발판 `./studio.html`입니다. 첫 설치 파일이 준비되기 전에는 복귀 링크를 잠그고, 기존 설치가 정상이라면 업데이트 도중에도 돌아갈 수 있도록 확인하세요.

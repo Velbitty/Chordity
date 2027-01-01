@@ -76,7 +76,31 @@ function setUIBackdrop(backdrop, source, profile, glass, surface) {
 .glass{--lens-ink:#fff;--lens-muted:#ededed}.glass[data-surface="light"]{--lens-ink:#171717;--lens-muted:#444}.glass :is(.brand,.primary,.symbol){color:var(--lens-ink)}.glass :is(.secondary,.retry-note){color:var(--lens-muted)}.glass[data-surface="light"] :is(.brand,.primary,.secondary,.retry-note){text-shadow:none}
 </style></head><body><iframe data-ui-theme-pending class="app-backdrop" title="" sandbox="allow-same-origin" tabindex="-1" inert aria-hidden="true" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;ko&quot;&gt;
-&lt;head&gt;&lt;!-- velvitty-ui-theme {&quot;keys&quot;:[&quot;chordity-prefs-v1&quot;,&quot;madi-code-prefs-v1&quot;],&quot;field&quot;:&quot;theme&quot;,&quot;default&quot;:&quot;light&quot;} --&gt;&lt;base href=&quot;./&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;none&#x27;; connect-src &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https:; img-src &#x27;self&#x27; data: https:; font-src &#x27;self&#x27; data: https:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; form-action &#x27;none&#x27;; base-uri &#x27;self&#x27;&quot;&gt;&lt;style&gt;html{pointer-events:none!important}*{animation-play-state:paused!important;caret-color:transparent!important}&lt;/style&gt;
+&lt;head&gt;&lt;!-- velvitty-ui-theme {&quot;keys&quot;:[&quot;chordity-prefs-v1&quot;,&quot;madi-code-prefs-v1&quot;],&quot;field&quot;:&quot;theme&quot;,&quot;default&quot;:&quot;light&quot;} --&gt;&lt;base href=&quot;./&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;none&#x27;; connect-src &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https:; img-src &#x27;self&#x27; data: https:; font-src &#x27;self&#x27; data: https:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; form-action &#x27;none&#x27;; base-uri &#x27;self&#x27;&quot;&gt;&lt;style&gt;html{pointer-events:none!important}*{animation-play-state:paused!important;caret-color:transparent!important}/* Chordity PWA */
+.top &gt; #btnUpdate { position: relative; width: auto; gap: 6px; padding: 0 12px; margin-left: 0; border-radius: 12px; font-size: 13px; font-weight: 700; line-height: 1; white-space: nowrap; }
+#btnUpdate svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#btnUpdate[data-pending]::after { content: &quot;&quot;; position: absolute; top: -4px; right: -4px; width: 9px; height: 9px; border: 2px solid var(--paper); border-radius: 50%; background: var(--danger); }
+@media (max-width: 475px) {
+  .top &gt; #btnUpdate { width: 37px; padding: 0; border-radius: 50%; }
+  #btnUpdate span { display: none; }
+  #btnUpdate svg { width: 19px; height: 19px; }
+}
+@media (max-width: 415px) {
+  .top { gap: 6px; padding-inline: 9px; }
+  .top .brand { display: grid; grid-template-columns: auto auto; gap: 0 5px; line-height: 1.25; }
+  .top .brand svg { grid-row: 1 / 3; width: 23px; height: 23px; }
+  .top .brand .ver { justify-self: start; margin: 0; border: 0; padding: 0; font-size: 11px; }
+}
+@media (max-width: 340px) {
+  .top .brand { grid-template-columns: auto; }
+  .top .brand svg { display: none; }
+}
+@media (max-width: 306px) {
+  .top { display: grid; grid-template-columns: 1fr auto auto; }
+  .top &gt; .tseg { grid-area: 2 / 1 / auto / -1; justify-self: end; }
+}
+/* /Chordity PWA */
+&lt;/style&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
 &lt;title&gt;Chordity: 마디별 코드 인식과 메트로놈&lt;/title&gt;
@@ -508,6 +532,12 @@ body &gt; main { flex: 1 0 auto; }
     &lt;button class=&quot;opt&quot; type=&quot;button&quot; role=&quot;radio&quot; data-theme-opt=&quot;light&quot; aria-label=&quot;테마: 밝게&quot; title=&quot;밝게&quot;&gt;&lt;svg viewbox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;4&quot;/&gt;&lt;path d=&quot;M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
     &lt;button class=&quot;opt&quot; type=&quot;button&quot; role=&quot;radio&quot; data-theme-opt=&quot;dark&quot; aria-label=&quot;테마: 어둡게&quot; title=&quot;어둡게&quot;&gt;&lt;svg viewbox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
   &lt;/div&gt;
+  &lt;!-- Chordity PWA --&gt;
+  &lt;a class=&quot;helpbtn&quot; id=&quot;btnUpdate&quot; href=&quot;./update.html&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; aria-label=&quot;업데이트 (새 탭)&quot; title=&quot;앱 설치 및 업데이트 (새 탭)&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M13.5 6a5.8 5.8 0 1 0 .1 3.7M13.5 2v4h-4&quot;/&gt;&lt;/svg&gt;
+    &lt;span&gt;업데이트&lt;/span&gt;
+  &lt;/a&gt;
+  &lt;!-- /Chordity PWA --&gt;
 &lt;/header&gt;
 
 &lt;main class=&quot;wrap&quot;&gt;

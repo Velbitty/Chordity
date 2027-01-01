@@ -561,6 +561,30 @@ body > main { flex: 1 0 auto; }
   #app.fold #transport:has(#bassBtn[aria-pressed="false"]) ~ .vols-narrow label:has([data-vol="bass"]),
   #app.fold #transport:has(#strBtn[aria-pressed="false"]) ~ .vols-narrow label:has([data-vol="strings"]) { display: none; }
 }
+/* Chordity PWA */
+.top > #btnUpdate { position: relative; width: auto; gap: 6px; padding: 0 12px; margin-left: 0; border-radius: 12px; font-size: 13px; font-weight: 700; line-height: 1; white-space: nowrap; }
+#btnUpdate svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#btnUpdate[data-pending]::after { content: ""; position: absolute; top: -4px; right: -4px; width: 9px; height: 9px; border: 2px solid var(--paper); border-radius: 50%; background: var(--danger); }
+@media (max-width: 475px) {
+  .top > #btnUpdate { width: 37px; padding: 0; border-radius: 50%; }
+  #btnUpdate span { display: none; }
+  #btnUpdate svg { width: 19px; height: 19px; }
+}
+@media (max-width: 415px) {
+  .top { gap: 6px; padding-inline: 9px; }
+  .top .brand { display: grid; grid-template-columns: auto auto; gap: 0 5px; line-height: 1.25; }
+  .top .brand svg { grid-row: 1 / 3; width: 23px; height: 23px; }
+  .top .brand .ver { justify-self: start; margin: 0; border: 0; padding: 0; font-size: 11px; }
+}
+@media (max-width: 340px) {
+  .top .brand { grid-template-columns: auto; }
+  .top .brand svg { display: none; }
+}
+@media (max-width: 306px) {
+  .top { display: grid; grid-template-columns: 1fr auto auto; }
+  .top > .tseg { grid-area: 2 / 1 / auto / -1; justify-self: end; }
+}
+/* /Chordity PWA */
 </style>
 </head>
 <body>
@@ -577,6 +601,12 @@ body > main { flex: 1 0 auto; }
     <button class="opt" type="button" role="radio" data-theme-opt="light" aria-label="테마: 밝게" title="밝게"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
     <button class="opt" type="button" role="radio" data-theme-opt="dark" aria-label="테마: 어둡게" title="어둡게"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></button>
   </div>
+  <!-- Chordity PWA -->
+  <a class="helpbtn" id="btnUpdate" href="./update.html" target="_blank" rel="noopener noreferrer" aria-label="업데이트 (새 탭)" title="앱 설치 및 업데이트 (새 탭)">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 6a5.8 5.8 0 1 0 .1 3.7M13.5 2v4h-4"/></svg>
+    <span>업데이트</span>
+  </a>
+  <!-- /Chordity PWA -->
 </header>
 
 <main class="wrap">
