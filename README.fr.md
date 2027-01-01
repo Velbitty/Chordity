@@ -8,7 +8,7 @@ Contributeurs -
 
 > Si vous avez collaboré ou contribué à ce projet, ou si vous souhaitez le faire, merci de me contacter personnellement. Le code source de Chordity est consultable. La gratuité est réservée aux personnes qui utilisent seules le logiciel sans le modifier, à des fins personnelles et non commerciales. Toutefois, les droits d'auteur et la propriété appartiennent à l'auteur original, aux collaborateurs et aux contributeurs : sans l'autorisation de l'auteur original, vous ne pouvez ni le modifier, ni en extraire une partie pour l'intégrer à votre propre programme (y compris pour votre seul usage personnel), ni revendiquer ce programme comme le vôtre, ni le distribuer ou le vendre ailleurs. Il n'est pas non plus permis de publier des modifications sur un fork GitHub. Toute utilisation pour le compte d’un groupe, y compris une école, un établissement de soutien scolaire, un club, une église, une autre organisation religieuse, une entreprise ou un collectif informel, exige une licence payante obtenue au préalable auprès de l’auteur original. Cette règle s’applique même si l’activité est sans but lucratif ou si une seule personne utilise le logiciel. Les conditions détaillées figurent dans le fichier [LICENSE](LICENSE).
 
-# Chordity <sup>v1.28.1</sup>
+# Chordity <sup>v1.28.2</sup>
 
 **Chordity est une page web qui, à partir d'un fichier de chanson, écrit les accords de chaque mesure et fait battre un métronome exactement sur les temps du morceau.**
 
@@ -57,6 +57,7 @@ Les résultats peuvent être erronés. Les principes d'analyse, les raisons des 
 - **[Journal des modifications](#journal-des-modifications)**
   - [Règles de version](#règles-de-version)
   - [Chordity 1.x](#chordity-1x)
+    - [1.28.2](#1282-2027-01-02)
     - [1.28.1](#1281-2026-12-28)
   - [Versions précédentes](docs/DETAILS.fr.md#journal-des-versions-précédentes)
 
@@ -606,6 +607,10 @@ La version s'écrit avec trois nombres, `majeure.mineure.build`. La version actu
 | Build | Quand les fonctions restent les mêmes et que changent des corrections de bugs, des réglages de son ou de valeurs, des textes ou la documentation | 1.4.1 retouche des textes d'information |
 
 ### Chordity 1.x
+
+#### 1.28.2 (2027-01-02)
+
+- Lors de la première installation, le bouton **Retour à l’application** s’active une fois tous les fichiers nécessaires enregistrés. Si une version est déjà installée, vous pouvez y revenir pendant la mise à jour.
 
 #### 1.28.1 (2026-12-28)
 
